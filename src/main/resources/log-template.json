@@ -1,0 +1,41 @@
+{
+  "timestamp": {
+    "$resolver": "timestamp",
+    "pattern": {
+      "format": "yyyy-MM-dd'T'HH:mm:ss.SSSXXX",
+      "timeZone": "Europe/Madrid"
+    }
+  },
+
+  "level": {
+    "$resolver": "level",
+    "field": "name"
+  },
+
+  "service": "comptes",
+
+  "thread": {
+    "$resolver": "thread",
+    "field": "name"
+  },
+
+  "logger": {
+    "$resolver": "logger",
+    "field": "name"
+  },
+
+  "traceId": {
+    "$resolver": "mdc",
+    "key": "traceId"
+  },
+
+  "spanId": {
+    "$resolver": "mdc",
+    "key": "spanId"
+  },
+
+  "message": {
+    "$resolver": "message",
+    "stringified": true
+  }
+}
