@@ -1,6 +1,39 @@
 # comptes
 
+Microservice **comptes** du projet banque (« Banque du Peuple ») — architecture microservices.
 
+## Configuration (alignée sur le microservice `clients`)
+
+* `pom.xml` : Spring Boot 3.5 (Java 17), exclusion de `spring-boot-starter-logging` + `spring-boot-starter-log4j2`
+  (gestion des logs), `spring-boot-starter-aop`, `micrometer-tracing-bridge-brave` + `brave-context-log4j2`
+  (traceId / spanId), `log4j-layout-template-json` (logs JSON), actuator, Kafka, validation, cache, MapStruct, Lombok.
+* `config/ApplicationConfig.java` : bean `ThreadContextScopeDecorator` (propagation du `traceId` dans le MDC Log4j2)
+  et `MessageSource` (fichier `messages.properties`).
+* `exception/` : `APIException`, `APIExceptionHandler` (`@ControllerAdvice`), `EntityNotFoundException`,
+  `RequestException`.
+* `services/` : `IComptesService` + `impl/ComptesServiceImpl` (couche service appelée par `ComptesController`).
+
+## Gestion des logs
+
+* `log4j2.xml` / `log4j2-bis.xml` : sortie **JSON** sur la console et dans le fichier **`logs/comptes.log`**
+  (collecté par Filebeat/Logstash → Elasticsearch, voir le dépôt `elk`).
+* `log-template.json` : template JSON (`service=comptes`, `traceId`, `spanId`, `level`, `message`, …).
+* `LoggingAspect` (AOP) : journalise l'entrée/sortie (`Enter` / `Exit`) et les exceptions de toutes les
+  méthodes des contrôleurs REST, avec `traceId` / `spanId`.
+* `application.properties` : `spring.application.name=comptes`, `management.tracing.sampling.probability=1.0`.
+
+## Diagramme de classe
+
+Un **seul diagramme de classe** pour tout le projet banque, réalisé à partir de l'analyse du fichier
+Excel *Projet Informatique.xlsx* (feuille « Banque du Peuple ») :
+
+* Fichier : [`docs/diagramme-classe-banque.drawio`](docs/diagramme-classe-banque.drawio)
+  (ouvrir avec [diagrams.net](https://app.diagrams.net) ou l'extension draw.io).
+* 17 classes réparties en 7 paquetages : `parametrage` (Agence, Employé, Caisse, Role),
+  `clients` (Client), `comptes` (Compte, GèleCompte, Relevé),
+  `operations` (Opération, Dépôt, Retrait, Virement, Reçu), `opération en ligne` (OpérationEnLigne),
+  `comptes en ligne` (DemandeGèle, DemandeRelevé), `notification` (Notification).
+* Associations avec cardinalités et héritage (`Dépôt`, `Retrait`, `Virement`, `OpérationEnLigne` → `Opération`).
 
 ## Getting started
 

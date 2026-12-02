@@ -9,7 +9,7 @@ import lombok.*;
 @ToString
 @Builder
 public class ComptesDto {
-    private String id;
+    private Long id;
     private String firstName;
     private String lastName;
 }
