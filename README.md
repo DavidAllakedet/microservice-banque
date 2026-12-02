@@ -29,6 +29,10 @@ Excel *Projet Informatique.xlsx* (feuille « Banque du Peuple ») :
 
 * Fichier : [`docs/diagramme-classe-banque.drawio`](docs/diagramme-classe-banque.drawio)
   (ouvrir avec [diagrams.net](https://app.diagrams.net) ou l'extension draw.io).
+* **Design identique** au schéma `microservice/architecture_microservices_icons.drawio` :
+  mêmes groupes arrondis lavande (`#E6E6FA` / `#9673A6`), bandeaux de classe roses (`#FADBD8` / `#B85450`),
+  mêmes icônes (`shape=image` : Flaticon api, gear/microservice, database, user avatar, hub et
+  dashboardicons Kafka), mêmes arêtes (`endArrow=block;startArrow=block`) et même note d'attribution.
 * 17 classes réparties en 7 paquetages : `parametrage` (Agence, Employé, Caisse, Role),
   `clients` (Client), `comptes` (Compte, GèleCompte, Relevé),
   `operations` (Opération, Dépôt, Retrait, Virement, Reçu), `opération en ligne` (OpérationEnLigne),
